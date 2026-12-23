@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: dead-quota-realtime
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm run server
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_ORIGIN
+        sync: false
