@@ -1,7 +1,9 @@
 import './styles/main.css';
 import { Game } from './game/Game.js';
 import { LEVELS } from './game/ProceduralGenerator.js';
+import { detectDevice } from './device.js';
 
+document.documentElement.dataset.device = detectDevice();
 const app = document.getElementById('app');
 app.innerHTML = `
   <div id="menu" class="screen">
